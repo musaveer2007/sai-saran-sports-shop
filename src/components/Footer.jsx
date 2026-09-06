@@ -1,4 +1,5 @@
 import React from "react";
+import logoImg from "../assets/logo_trimmed.png";
 
 export function Footer() {
   const cols = {
@@ -14,7 +15,7 @@ export function Footer() {
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 11, marginBottom: 20 }}>
               <img 
-                src="/src/assets/logo_trimmed.png" 
+                src={logoImg}
                 alt="Sai Saran Sports" 
                 style={{ height: 36, width: 'auto', objectFit: 'contain' }} 
               />

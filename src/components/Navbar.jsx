@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuthStore } from "../store/useAuthStore";
 import { User, LogOut, LayoutDashboard } from "lucide-react";
 import { MagBtn } from "./Common/MagBtn";
+import logoImg from "../assets/logo_trimmed.png";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -56,7 +57,7 @@ export function Navbar() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
           <img 
-            src="/src/assets/logo_trimmed.png" 
+            src={logoImg}
             alt="Sai Saran Sports" 
             style={{ height: 34, width: 'auto', objectFit: 'contain', filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.1))" }} 
           />

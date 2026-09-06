@@ -58,7 +58,7 @@ export function Contact() {
           <div className="rv" style={{ display: "flex", flexDirection: "column", gap: 0, width: "100%", maxWidth: 600 }}>
             {/* WhatsApp */}
             <a
-              href={`https://wa.me/919003444955?text=${wa}`}
+              href={`https://wa.me/918438502360?text=${wa}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -114,14 +114,14 @@ export function Contact() {
                   Chat on WhatsApp
                 </div>
                 <div style={{ fontFamily: "var(--play)", fontSize: 21, fontWeight: 500, color: "#166534" }}>
-                  +91 90034 44955
+                  +91 84385 02360
                 </div>
                 <div style={{ fontFamily: "var(--dm)", fontSize: 12, color: "#16a34a" }}>Typically replies in minutes</div>
               </div>
             </a>
 
             {[
-              { ico: "📞", l: "Phone", v: "+91 90034 44955" },
+              { ico: "📞", l: "Phone", v: "+91 95009 01943 | +91 90034 44955" },
               {
                 ico: "📍",
                 l: "Address",

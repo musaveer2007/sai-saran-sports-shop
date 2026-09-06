@@ -22,7 +22,7 @@ export const useAuthStore = create((set) => ({
           
         if (error) console.error("Error fetching profile:", error);
         
-        const emailRole = session.user.email === 'hackerfromrussia111@gmail.com' ? 'admin' : 'user';
+        const emailRole = session.user.email === 'saisaransports14@gmail.com' ? 'admin' : 'user';
         set({ session, user: session.user, role: profile?.role || emailRole, loading: false });
       } else {
         set({ session: null, user: null, role: null, loading: false });
@@ -41,7 +41,7 @@ export const useAuthStore = create((set) => ({
             .eq('id', session.user.id)
             .single();
             
-          const emailRole = session.user.email === 'hackerfromrussia111@gmail.com' ? 'admin' : 'user';
+          const emailRole = session.user.email === 'saisaransports14@gmail.com' ? 'admin' : 'user';
           set({ session, user: session.user, role: profile?.role || emailRole, loading: false });
         } else {
           set({ session: null, user: null, role: null, loading: false });
