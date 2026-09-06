@@ -55,7 +55,7 @@ export function Hero() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
             <span style={{ height: '2px', width: '32px', background: 'var(--red)' }}></span>
             <span style={{ fontSize: '12px', letterSpacing: '0.2em', fontWeight: 600, color: 'var(--red)', textTransform: 'uppercase', fontFamily: 'var(--dm)' }}>
-              Est. 2010 · Ponneri
+              Est. 2015 · Ponneri
             </span>
           </div>
 

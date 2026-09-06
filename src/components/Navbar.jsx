@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../store/useAuthStore";
-import { useCartStore } from "../store/useCartStore";
-import { User, LogOut, LayoutDashboard, ShoppingCart } from "lucide-react";
+import { User, LogOut, LayoutDashboard } from "lucide-react";
 import { MagBtn } from "./Common/MagBtn";
 
 export function Navbar() {
@@ -11,7 +10,6 @@ export function Navbar() {
   const [showDropdown, setShowDropdown] = useState(false);
 
   const { user, role, signOut } = useAuthStore();
-  const { items } = useCartStore();
 
   useEffect(() => {
     const fn = () => {
@@ -33,8 +31,6 @@ export function Navbar() {
     ["why", "About"],
     ["contact", "Contact"],
   ];
-
-  const totalCartItems = items.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
     <>
@@ -59,28 +55,17 @@ export function Navbar() {
           style={{ display: "flex", alignItems: "center", gap: 11, textDecoration: "none" }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              background: "var(--red)",
-              borderRadius: 8,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "0 4px 12px rgba(181,48,42,.28)",
-            }}
-          >
-            <span style={{ fontFamily: "var(--play)", fontSize: 18, color: "#fff", fontWeight: 500, fontStyle: "italic" }}>
-              S
-            </span>
-          </div>
+          <img 
+            src="/src/assets/logo_trimmed.png" 
+            alt="Sai Saran Sports" 
+            style={{ height: 34, width: 'auto', objectFit: 'contain', filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.1))" }} 
+          />
           <div>
             <div style={{ fontFamily: "var(--play)", fontSize: 16, color: textColor, letterSpacing: ".05em", lineHeight: 1.1, transition: "color 0.3s" }}>
               Sai Saran Sports Wear
             </div>
             <div style={{ fontFamily: "var(--dm)", fontSize: 9.5, color: dimColor, letterSpacing: ".12em", textTransform: "uppercase", transition: "color 0.3s" }}>
-              Est. 2010 · Ponneri
+              Est. 2015 · Ponneri
             </div>
           </div>
         </a>
@@ -109,18 +94,7 @@ export function Navbar() {
           ))}
           
           <div style={{ display: "flex", alignItems: "center", gap: "24px", marginLeft: "12px" }}>
-            <button style={{ background: "none", border: "none", cursor: "pointer", position: "relative", color: textColor, transition: "color 0.3s" }}>
-              <ShoppingCart size={20} />
-              {totalCartItems > 0 && (
-                <span style={{
-                  position: "absolute", top: "-8px", right: "-8px", background: "var(--red)", color: "white",
-                  fontSize: "10px", width: "16px", height: "16px", borderRadius: "50%", display: "flex",
-                  alignItems: "center", justifyContent: "center", fontWeight: "bold"
-                }}>
-                  {totalCartItems}
-                </span>
-              )}
-            </button>
+
 
             <div style={{ position: "relative" }}>
               {user ? (

@@ -29,9 +29,9 @@ export const WHY = [
 ];
 
 export const STATS = [
-  {n:"2,500+",l:"Jerseys Delivered"},
-  {n:"150+",l:"Teams Served"},
-  {n:"15",l:"Years Active"},
+  {n:"1,00,000+",l:"Jerseys Delivered"},
+  {n:"850+",l:"Teams Served"},
+  {n:"10",l:"Years Active"},
   {n:"4.9/5",l:"Rating"}
 ];
 

@@ -195,8 +195,7 @@ export function Contact() {
                 Store Hours
               </div>
               {[
-                ["Monday – Saturday", "9:00 am – 8:30 pm", "var(--red)"],
-                ["Sunday", "10:00 am – 5:00 pm", "var(--mid)"],
+                ["Monday - Sunday", "9:30 am - 9:30 PM", "var(--red)"],
               ].map(([d, h, c]) => (
                 <div
                   key={d}

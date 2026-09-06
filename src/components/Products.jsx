@@ -6,14 +6,12 @@ import { DragCarousel } from "./Common/DragCarousel";
 import { MagBtn } from "./Common/MagBtn";
 import { WordReveal } from "./Common/Reveal";
 import { supabase } from "../lib/supabase";
-import { useCartStore } from "../store/useCartStore";
 
 export function Products() {
   useReveal();
   const [active, setActive] = useState("All");
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { addToCart } = useCartStore();
 
   const [errorMsg, setErrorMsg] = useState(null);
 
@@ -134,29 +132,7 @@ export function Products() {
                   <span style={{ fontFamily: "var(--play)", fontSize: 26, fontWeight: 500, color: "var(--red)" }}>
                     ₹{p.price}
                   </span>
-                  <button
-                    onClick={() => {
-                      addToCart(p, 1, '', '');
-                      alert('Added to cart!');
-                    }}
-                    style={{
-                      padding: "7px 14px", background: "transparent", border: "1.5px solid var(--border)",
-                      borderRadius: 6, fontFamily: "var(--dm)", fontSize: 11, fontWeight: 500, color: "var(--ink2)",
-                      cursor: "pointer", transition: "all .2s"
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.background = "var(--ink)";
-                      e.currentTarget.style.borderColor = "var(--ink)";
-                      e.currentTarget.style.color = "#fff";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.background = "transparent";
-                      e.currentTarget.style.borderColor = "var(--border)";
-                      e.currentTarget.style.color = "var(--ink2)";
-                    }}
-                  >
-                    Add to Cart
-                  </button>
+
                 </div>
               </div>
             </TiltCard>

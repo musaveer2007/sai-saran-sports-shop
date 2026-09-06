@@ -7,9 +7,7 @@ export function Login() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [isSignUp, setIsSignUp] = useState(false);
-  
-  const { signIn, signUp } = useAuthStore();
+  const { signIn } = useAuthStore();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -17,13 +15,8 @@ export function Login() {
     setLoading(true);
     setError(null);
     try {
-      if (isSignUp) {
-        await signUp(email, password);
-        alert('Check your email for confirmation link!');
-      } else {
-        await signIn(email, password);
-        navigate('/');
-      }
+      await signIn(email, password);
+      navigate('/');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -35,7 +28,7 @@ export function Login() {
     <main style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--cream)' }}>
       <div className="wc" style={{ width: '100%', maxWidth: '400px', margin: '20px' }}>
         <h1 style={{ fontFamily: 'var(--play)', fontSize: '32px', marginBottom: '24px', textAlign: 'center' }}>
-          {isSignUp ? 'Create Account' : 'Welcome Back'}
+          Welcome Back
         </h1>
         
         {error && <div style={{ color: 'var(--red)', marginBottom: '16px', fontSize: '14px', background: 'rgba(181,48,42,0.1)', padding: '12px', borderRadius: '6px' }}>{error}</div>}
@@ -63,19 +56,11 @@ export function Login() {
             />
           </div>
           <button type="submit" className="btn-dk" style={{ width: '100%', justifyContent: 'center', marginTop: '8px' }} disabled={loading}>
-            {loading ? 'Processing...' : (isSignUp ? 'Sign Up' : 'Sign In')}
+            {loading ? 'Processing...' : 'Sign In'}
           </button>
         </form>
         
-        <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '14px', color: 'var(--mid)' }}>
-          {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
-          <button 
-            onClick={() => setIsSignUp(!isSignUp)}
-            style={{ background: 'none', border: 'none', color: 'var(--red)', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '500' }}
-          >
-            {isSignUp ? 'Sign In' : 'Sign Up'}
-          </button>
-        </div>
+
       </div>
     </main>
   );
