@@ -22,10 +22,10 @@ Since the project is tracked with Git and the working tree was clean before this
 
 ### In PowerShell / Command Prompt:
 ```powershell
-git checkout src/App.jsx
+git checkout HEAD~1 src/App.jsx
+# OR simply revert the commit:
+git revert HEAD --no-edit
 ```
-
-*(Or `git restore src/App.jsx`)*
 
 ---
 
