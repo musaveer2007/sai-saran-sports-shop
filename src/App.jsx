@@ -71,7 +71,124 @@ function ProtectedRoute({ children, requireAdmin = false }) {
   return children;
 }
 
+// ==================== 404 TEST CASE START ====================
+function Error404View() {
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = "Page Not Found";
+    return () => {
+      document.title = prevTitle;
+    };
+  }, []);
+
+  const requestedPath =
+    typeof window !== "undefined" && window.location.pathname !== "/"
+      ? window.location.pathname
+      : "/example";
+
+  return (
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        width: "100vw",
+        height: "100vh",
+        background: "#ffffff",
+        color: "#222222",
+        zIndex: 999999,
+        overflow: "auto",
+        padding: "15px",
+        boxSizing: "border-box",
+        fontFamily: "arial, sans-serif",
+      }}
+    >
+      <div
+        style={{
+          margin: "7% auto 0",
+          maxWidth: "620px",
+          display: "flex",
+          alignItems: "flex-start",
+          justifyContent: "space-between",
+          boxSizing: "border-box",
+        }}
+      >
+        <div style={{ maxWidth: "390px" }}>
+          <div style={{ marginBottom: "11px", marginLeft: "-5px" }}>
+            <img
+              src="/googlelogo.png"
+              onError={(e) => {
+                e.currentTarget.src =
+                  "https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_150x54dp.png";
+              }}
+              alt="Google"
+              width={150}
+              height={54}
+              style={{ border: 0, display: "inline-block" }}
+            />
+          </div>
+
+          <p
+            style={{
+              margin: "11px 0 22px",
+              fontSize: "15px",
+              lineHeight: "22px",
+              color: "#222222",
+            }}
+          >
+            <b style={{ fontWeight: "bold" }}>404.</b>{" "}
+            <span style={{ color: "#777777", textDecoration: "none" }}>
+              That’s an error.
+            </span>
+          </p>
+
+          <p
+            style={{
+              margin: "11px 0 22px",
+              fontSize: "15px",
+              lineHeight: "22px",
+              color: "#222222",
+            }}
+          >
+            The requested URL{" "}
+            <code
+              style={{
+                fontFamily: "arial, sans-serif",
+                fontSize: "15px",
+                lineHeight: "22px",
+              }}
+            >
+              {requestedPath}
+            </code>{" "}
+            was not found on this server.{" "}
+            <span style={{ color: "#777777", textDecoration: "none" }}>
+              That’s all we know.
+            </span>
+          </p>
+        </div>
+
+        <div style={{ flexShrink: 0, marginTop: "1px", marginLeft: "20px" }}>
+          <img
+            src="/robot.png"
+            onError={(e) => {
+              e.currentTarget.src =
+                "https://www.google.com/images/errors/robot.png";
+            }}
+            alt=""
+            width={195}
+            style={{ display: "block", border: 0 }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+// ==================== 404 TEST CASE END ====================
+
 export default function App() {
+  // TEST CASE: Display 404 Error
+  return <Error404View />;
+
+  /* ORIGINAL CODE PRESERVED BELOW FOR EASY REVERSION
   const [loaded, setLoaded] = useState(false);
   const { loading: authLoading } = useAuthStore();
 
@@ -111,4 +228,5 @@ export default function App() {
       )}
     </>
   );
+  */
 }
